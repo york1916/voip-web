@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found</title>
+<style>body{font:16px/1.6 Verdana,sans-serif;background:#f0fdf4;color:#064e3b;margin:0}main{max-width:720px;margin:12vh auto;padding:2rem;background:#fff;border:1px solid #a7f3d0;border-radius:16px}a{color:#047857}.code{font-size:4rem;font-weight:bold;color:#059669;margin:0}</style></head>
+<body><main><p class="code" id="code">404</p><h1 id="heading">Page not found</h1><p id="message">The page you requested does not exist.</p><a id="home-link" href="/">Return to home</a></main>
+<script>
+  const parts = window.location.pathname.split('/').filter(Boolean);
+  const userPosition = parts.indexOf('user');
+  const homeLink = document.querySelector('#home-link');
+  if (userPosition !== -1 && parts[userPosition + 1]) {
+    const name = decodeURIComponent(parts[userPosition + 1]);
+    document.title = `${name} | User page`;
+    document.querySelector('#heading').textContent = `Hello, ${name}!`;
+    document.querySelector('#message').textContent = 'This is your personalized page.';
+    document.querySelector('#code').hidden = true;
+    const base = '/' + parts.slice(0, userPosition).join('/') + (userPosition ? '/' : '');
+    homeLink.href = base + 'index.html';
+  } else {
+    const base = '/' + parts.slice(0, -1).join('/') + (parts.length > 1 ? '/' : '');
+    homeLink.href = base + 'index.html';
+  }
+</script></body></html>

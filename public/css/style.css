@@ -1,0 +1,450 @@
+/* ---------- Step 1 : Global styles ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Verdana, sans-serif;
+    line-height: 1.6;
+    color: #064e3b;
+    background-color: #f0fdf4;
+    font-size: 14px;
+}
+
+h1 {
+    text-align: center;
+    color: #064e3b;
+}
+
+h2,
+h3 {
+    color: #064e3b;
+}
+
+h2 {
+    font-size: 25px;
+}
+
+p {
+    text-transform: capitalize;
+    word-spacing: 10px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+/* cards: every section and the aside */
+section,
+aside {
+    padding: 20px;
+    padding-left: 30px;
+    border: 1px solid #065f46;
+    border-radius: 15px;
+    margin: 20px;
+    box-shadow: 5px 5px 5px #a7f3d0;
+    background-color: #dcfce7;
+}
+
+/* ---------- Step 2 : Header and navigation ---------- */
+header h1 {
+    color: #f0fdf4;
+}
+
+header {
+    background-color: #064e3b;
+    line-height: 2;
+    padding: 20px;
+}
+
+nav {
+    background-color: #065f46;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+}
+
+nav a {
+    display: inline-block;
+    padding: 15px 10px;
+    color: #f0fdf4;
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover {
+    transform: scale(1.2);
+    color: #a7f3d0;
+}
+
+footer {
+    padding: 20px;
+    padding-left: 30px;
+    border: 1px solid #059669;
+    border-radius: 15px;
+    margin: 20px;
+    box-shadow: 5px 5px 5px #065f46;
+    background-color: #064e3b;
+    text-align: center;
+    color: #dcfce7;
+}
+
+footer a {
+    color: #a7f3d0;
+    font-weight: bold;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Step 3 : Home page ---------- */
+.intro {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 3px solid #065f46;
+}
+
+.skills h2,
+.links h2 {
+    text-align: center;
+}
+
+.skills ul {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+}
+
+.skills li {
+    border: 1px solid #047857;
+    margin: 10px;
+    padding: 5px;
+    background-color: #f0fdf4;
+    border-radius: 10px;
+    font-weight: bolder;
+}
+
+.links {
+    background-color: #d1fae5;
+}
+
+.links h2 {
+    color: #047857;
+}
+
+.links ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    list-style: none;
+}
+
+.links a {
+    display: block;
+    padding: 10px;
+    margin: 10px;
+    border: 1px solid #047857;
+    border-radius: 10px;
+    background-color: #f0fdf4;
+    text-decoration: none;
+    transition: color 0.3s, transform 0.3s;
+    color: #064e3b;
+    width: fit-content;
+}
+
+.links a:hover {
+    color: #047857;
+    transform: scale(1.3);
+}
+
+figure {
+    padding: 20px;
+    margin: 10px;
+    background: linear-gradient(#064e3b, #047857, #065f46);
+    border-radius: 20px;
+    width: fit-content;
+    transition: transform 0.3s;
+}
+
+figure:hover {
+    transform: translateY(-10px);
+}
+
+figcaption {
+    color: #dcfce7;
+    font-style: italic;
+}
+
+/* profile picture only (the figure that is directly in main) */
+main > figure img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 4px solid #dcfce7;
+    box-shadow: 3px 3px 10px #a7f3d0;
+}
+
+/* ---------- Step 4 : About page ---------- */
+#education {
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 3px solid #065f46;
+}
+
+#education ol {
+    list-style: none;
+    counter-reset: education-counter;
+    position: relative;
+}
+
+#education ol::before {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #065f46;
+}
+
+#education li {
+    counter-increment: education-counter;
+    margin-bottom: 20px;
+    padding: 15px 15px 15px 70px;
+    background: #f0fdf4;
+    border-radius: 8px;
+    border-left: 4px solid #059669;
+    position: relative;
+}
+
+#education li::before {
+    content: counter(education-counter);
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    width: 40px;
+    height: 40px;
+    background: #065f46;
+    color: #f0fdf4;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#experience article {
+    background: #f0fdf4;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #059669;
+    box-shadow: 3px 3px 5px #a7f3d0;
+    transition: transform 0.3s;
+}
+
+#experience article:hover {
+    transform: translateX(8px);
+}
+
+#experience time {
+    color: #059669;
+    font-weight: bold;
+}
+
+aside {
+    background: linear-gradient(#f0fdf4, #dcfce7);
+}
+
+aside h2 {
+    border-bottom: 2px solid #065f46;
+}
+
+aside ul {
+    list-style: none;
+    margin-bottom: 10px;
+}
+
+aside li {
+    position: relative;
+    padding-left: 20px;
+}
+
+aside li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #059669;
+}
+
+a[download] {
+    display: inline-block;
+    padding: 12px 25px;
+    background: linear-gradient(#059669, #065f46);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+footer a[href="contact.html"] {
+    font-style: italic;
+    color: #a7f3d0;
+}
+
+/* ---------- Step 5 : Projects page ---------- */
+#projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+#projects section {
+    margin: 0;
+    border-left: 5px solid #059669;
+    transition: transform 0.3s;
+}
+
+#projects section:hover {
+    transform: translateY(-5px);
+}
+
+#projects img,
+#projects iframe {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 2px 2px 6px #065f46;
+}
+
+#projects figure {
+    margin: 15px auto;
+    text-align: center;
+}
+
+#projects a {
+    display: inline-block;
+    padding: 8px 18px;
+    background-color: #059669;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* hover for all the buttons */
+a[download]:hover,
+#projects a:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px #065f46;
+}
+
+/* ---------- Step 6 : Contact page ---------- */
+form {
+    max-width: 600px;
+    margin: auto;
+    background: #dcfce7;
+    padding: 30px;
+    border: 1px solid #065f46;
+    border-radius: 15px;
+    box-shadow: 5px 5px 5px #a7f3d0;
+}
+
+.input-gr {
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: bold;
+    color: #064e3b;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #065f46;
+    border-radius: 6px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    border-color: #059669;
+    box-shadow: 0 0 5px #059669;
+}
+
+input[required],
+textarea[required] {
+    border-left: 4px solid #059669;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    margin: 0 15px 0 5px;
+}
+
+.agree {
+    display: flex;
+    justify-content: space-between;
+}
+
+input[type="submit"],
+input[type="reset"] {
+    padding: 12px 25px;
+    background-color: #059669;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* ---------- Step 7 : Responsive design ---------- */
+@media (max-width: 768px) {
+    h1,
+    header h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 0;
+        text-align: center;
+    }
+
+    section,
+    aside {
+        padding: 15px;
+        margin: 10px 0;
+    }
+
+    .links ul,
+    #projects {
+        grid-template-columns: 1fr;
+    }
+
+    form {
+        padding: 15px;
+    }
+}
